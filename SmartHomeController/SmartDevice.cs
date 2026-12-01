@@ -15,13 +15,26 @@ namespace SmartHomeController
         public int DeviceID
         {
             get { return deviceID; }
-            set { deviceID = value; }
+            set
+            {
+                if (value < 1)
+                {
+                    throw new ArgumentException("A device ID must be 1 or more.");
+                }
+                deviceID = value;
+            }
         }
-
         public string DeviceName
         {
             get { return deviceName; }
-            set { deviceName = value; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value) || value.Length > 30)
+                {
+                    throw new ArgumentException("A device name must be 1 to 30 characters long.");
+                }
+                deviceName = value;
+            }
         }
 
         public bool Status
